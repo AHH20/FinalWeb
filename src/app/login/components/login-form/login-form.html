@@ -1,0 +1,70 @@
+<div class="contenido-login">
+
+  <h2>Iniciar sesión en tu cuenta</h2>
+  <p>¡Bienvenido de nuevo! Por favor, ingresa tus datos</p>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+    <label>Correo electrónico:</label>
+    <input type="email"
+           formControlName="email"
+           placeholder="Correo electrónico"
+           [class.is-invalid]="email?.invalid && email?.touched">
+
+    @if (email?.invalid && email?.touched) {
+      <span class="error-message">Correo inválido</span>
+    }
+
+    <label>Contraseña:</label>
+    <input type="password"
+           formControlName="password"
+           placeholder="Contraseña"
+           [class.is-invalid]="password?.invalid && password?.touched">
+
+    @if (password?.invalid && password?.touched) {
+      <span class="error-message">La contraseña es obligatoria</span>
+    }
+
+    @if (errorMsg) {
+      <div class="error-message" style="margin-top: 8px; color: #dc3545; font-size: 13px;">
+        {{ errorMsg }}
+      </div>
+    }
+
+    <div class="opciones-contenedor">
+      <div class="checkbox">
+        <input type="checkbox" formControlName="recuerdame">
+        <label>Recuérdame</label>
+      </div>
+      <div class="olvidar-contenedor">
+        <a routerLink="/recuperar-password">¿Olvidaste tu contraseña?</a>
+      </div>
+    </div>
+
+    <!-- 👇 solo deshabilita mientras está cargando, no por validación -->
+    <button type="submit" [disabled]="cargando">
+      {{ cargando ? 'Iniciando sesión...' : 'Iniciar sesión' }}
+    </button>
+
+  </form>
+
+</div>
+
+@if (mostrarBienvenida) {
+  <div style="
+    position: fixed; bottom: 24px; right: 24px;
+    background: #22c55e; color: #fff;
+    padding: 14px 22px; border-radius: 10px;
+    font-family: 'Poppins', sans-serif; font-size: 14px;
+    font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 9999; animation: fadeIn 0.3s ease;">
+    ¡Bienvenido, {{ nombreUsuario }}!
+  </div>
+}
+
+<style>
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>

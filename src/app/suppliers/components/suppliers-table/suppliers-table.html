@@ -1,0 +1,54 @@
+<div class="tablas-informacion">
+  <table>
+    <thead>
+      <tr>
+        <th>Clave</th>
+        <th>Tipo</th>
+        <th>Nombre / Razón Social</th>
+        <th>Dirección</th>
+        <th>Teléfono</th>
+        <th>RFC / Servicio</th>
+        <th>Operaciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let proveedor of suppliers">
+        <td>{{ proveedor.claveProveedor }}</td>
+        <td>
+          <span
+            class="badge"
+            [style.background]="proveedor.tipo_proveedor === 'EMPRESA' ? '#3b82f6' : '#10b981'"
+          >
+            {{ proveedor.tipo_proveedor }}
+          </span>
+        </td>
+        <td>
+          <ng-container *ngIf="proveedor.tipo_proveedor === 'EMPRESA'">
+            {{ proveedor.razonSocial }}
+          </ng-container>
+          <ng-container *ngIf="proveedor.tipo_proveedor === 'INDEPENDIENTE'">
+            {{ proveedor.nombre }} {{ proveedor.apellidoPaterno }} {{ proveedor.apellidoMaterno }}
+          </ng-container>
+        </td>
+        <td>{{ proveedor.direccion }}</td>
+        <td>{{ proveedor.telefono }}</td>
+        <td>
+          <ng-container *ngIf="proveedor.tipo_proveedor === 'EMPRESA'">
+            {{ proveedor.rfc }}
+          </ng-container>
+          <ng-container *ngIf="proveedor.tipo_proveedor === 'INDEPENDIENTE'">
+            {{ proveedor.tipoServicio }}
+          </ng-container>
+        </td>
+        <td>
+          <button class="btn-editar" (click)="onEdit(proveedor)">
+            <i class="bx bx-edit"></i>
+          </button>
+          <button class="btn-eliminar" (click)="onDelete(proveedor)">
+            <i class="bx bx-trash"></i>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

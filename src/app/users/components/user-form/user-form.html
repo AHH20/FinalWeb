@@ -1,0 +1,113 @@
+<div class="offcanvas offcanvas-end" [class.show]="visible" tabindex="-1">
+  <div class="offcanvas-header">
+    <h5>{{ mode === 'create' ? 'Agregar Usuario' : 'Actualizar Usuario' }}</h5>
+    <button type="button" class="btn-close" (click)="onClose()"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <!-- Nombre -->
+      <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input type="text" class="form-control"
+               formControlName="nombre"
+               placeholder="Nombre"
+               [class.is-invalid]="nombre?.invalid && nombre?.touched">
+        @if (nombre?.invalid && nombre?.touched) {
+          <span class="error-message">El nombre es obligatorio (mín. 2 caracteres)</span>
+        }
+      </div>
+
+      <!-- Apellido Paterno -->
+      <div class="mb-3">
+        <label class="form-label">Apellido Paterno</label>
+        <input type="text" class="form-control"
+               formControlName="apellidoPaterno"
+               placeholder="Apellido Paterno"
+               [class.is-invalid]="apellidoPaterno?.invalid && apellidoPaterno?.touched">
+        @if (apellidoPaterno?.invalid && apellidoPaterno?.touched) {
+          <span class="error-message">El apellido paterno es obligatorio (mín. 2 caracteres)</span>
+        }
+      </div>
+
+      <!-- Apellido Materno (opcional) -->
+      <div class="mb-3">
+        <label class="form-label">Apellido Materno</label>
+        <input type="text" class="form-control"
+               formControlName="apellidoMaterno"
+               placeholder="Apellido Materno (opcional)">
+      </div>
+
+      <!-- Teléfono -->
+      <div class="mb-3">
+        <label class="form-label">Teléfono</label>
+        <input type="tel" class="form-control"
+               formControlName="telefono"
+               placeholder="10 dígitos"
+               maxlength="10"
+               [class.is-invalid]="telefono?.invalid && telefono?.touched">
+        @if (telefono?.errors?.['required'] && telefono?.touched) {
+          <span class="error-message">El teléfono es obligatorio</span>
+        }
+        @if (telefono?.errors?.['pattern'] && telefono?.touched) {
+          <span class="error-message">Debe tener exactamente 10 dígitos</span>
+        }
+      </div>
+
+      <!-- Correo -->
+      <div class="mb-3">
+        <label class="form-label">Correo</label>
+        <input type="email" class="form-control"
+               formControlName="correo"
+               placeholder="correo@ejemplo.com"
+               [class.is-invalid]="correo?.invalid && correo?.touched">
+        @if (correo?.invalid && correo?.touched) {
+          <span class="error-message">Ingresa un correo válido</span>
+        }
+      </div>
+
+      <!-- Contraseña solo al crear -->
+      @if (mode === 'create') {
+        <div class="mb-3">
+          <label class="form-label">Contraseña</label>
+          <input type="password" class="form-control"
+                 formControlName="contrasena"
+                 placeholder="Mínimo 6 caracteres"
+                 [class.is-invalid]="contrasena?.invalid && contrasena?.touched">
+          @if (contrasena?.errors?.['required'] && contrasena?.touched) {
+            <span class="error-message">La contraseña es obligatoria</span>
+          }
+          @if (contrasena?.errors?.['minlength'] && contrasena?.touched) {
+            <span class="error-message">Mínimo 6 caracteres</span>
+          }
+        </div>
+      }
+
+      <!-- Rol -->
+      <div class="mb-3">
+        <label class="form-label">Rol</label>
+        <select class="form-control"
+                formControlName="rol"
+                [class.is-invalid]="rol?.invalid && rol?.touched">
+          <option value="">Seleccionar...</option>
+          <option value="Administrador">Administrador</option>
+          <option value="Empleado">Empleado</option>
+        </select>
+        @if (rol?.invalid && rol?.touched) {
+          <span class="error-message">Selecciona un rol</span>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary">
+        {{ mode === 'create' ? 'Agregar' : 'Actualizar' }}
+      </button>
+
+    </form>
+  </div>
+</div>
+
+<div class="offcanvas-backdrop fade"
+     [class.show]="visible"
+     (click)="onClose()"
+     *ngIf="visible"></div>

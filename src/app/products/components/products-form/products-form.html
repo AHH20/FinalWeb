@@ -1,0 +1,170 @@
+<div class="offcanvas offcanvas-end"
+     [class.show]="visible"
+     tabindex="-1"
+     [style.visibility]="visible ? 'visible' : 'hidden'">
+
+  <div class="offcanvas-header border-bottom">
+    <h5 class="offcanvas-title">
+      {{ mode === 'create' ? 'Agregar Producto' : 'Actualizar Producto' }}
+    </h5>
+    <button type="button" class="btn-close" (click)="onClose()"></button>
+  </div>
+
+  <div class="offcanvas-body">
+    <form (ngSubmit)="onSubmit()">
+
+      <!-- Nombre -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Nombre</label>
+        <input type="text" class="form-control"
+               [class.is-invalid]="errores['nombre']"
+               [(ngModel)]="product.nombre"
+               name="nombre">
+        <span class="error-msg" *ngIf="errores['nombre']">{{ errores['nombre'] }}</span>
+      </div>
+
+      <!-- Descripción -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Descripción</label>
+        <textarea class="form-control"
+                  [class.is-invalid]="errores['descripcion']"
+                  [(ngModel)]="product.descripcion"
+                  name="descripcion" rows="3"></textarea>
+        <span class="error-msg" *ngIf="errores['descripcion']">{{ errores['descripcion'] }}</span>
+      </div>
+
+      <!-- Precio -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Precio</label>
+        <input type="number" step="0.01" class="form-control"
+               [class.is-invalid]="errores['precio']"
+               [(ngModel)]="product.precio"
+               name="precio">
+        <span class="error-msg" *ngIf="errores['precio']">{{ errores['precio'] }}</span>
+      </div>
+
+      <!-- Cantidad -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Cantidad</label>
+        <input type="number" step="0.01" class="form-control"
+               [class.is-invalid]="errores['cantidad']"
+               [(ngModel)]="product.cantidad"
+               name="cantidad">
+        <span class="error-msg" *ngIf="errores['cantidad']">{{ errores['cantidad'] }}</span>
+      </div>
+
+      <!-- Margen de Ganancia -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Margen de Ganancia</label>
+        <input type="number" step="0.01" class="form-control"
+               [class.is-invalid]="errores['margen_ganancia']"
+               [(ngModel)]="product.margen_ganancia"
+               name="margen_ganancia">
+        <span class="error-msg" *ngIf="errores['margen_ganancia']">{{ errores['margen_ganancia'] }}</span>
+      </div>
+
+      <!-- Precio de Venta -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Precio de Venta</label>
+        <input type="number" step="0.01" class="form-control"
+               [class.is-invalid]="errores['precio_venta']"
+               [(ngModel)]="product.precio_venta"
+               name="precio_venta">
+        <span class="error-msg" *ngIf="errores['precio_venta']">{{ errores['precio_venta'] }}</span>
+      </div>
+
+      <!-- Código de Barras -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Código de Barras</label>
+        <input type="text" maxlength="13" class="form-control"
+               [(ngModel)]="product.codigo_barras"
+               name="codigo_barras">
+      </div>
+
+      <!-- Tipo de Producto -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Tipo de Producto</label>
+        <input type="text" maxlength="15" class="form-control"
+               [class.is-invalid]="errores['tipo_producto']"
+               [(ngModel)]="product.tipo_producto"
+               name="tipo_producto">
+        <span class="error-msg" *ngIf="errores['tipo_producto']">{{ errores['tipo_producto'] }}</span>
+      </div>
+
+      <!-- Clave Categoría -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Clave Categoría</label>
+        <input type="text" maxlength="18" class="form-control"
+               [class.is-invalid]="errores['claveCategoria']"
+               [(ngModel)]="product.claveCategoria"
+               name="claveCategoria">
+        <span class="error-msg" *ngIf="errores['claveCategoria']">{{ errores['claveCategoria'] }}</span>
+      </div>
+
+      <!-- Clave Unidad Medida -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Clave Unidad de Medida</label>
+        <input type="text" maxlength="18" class="form-control"
+               [class.is-invalid]="errores['claveUnidadMedida']"
+               [(ngModel)]="product.claveUnidadMedida"
+               name="claveUnidadMedida">
+        <span class="error-msg" *ngIf="errores['claveUnidadMedida']">{{ errores['claveUnidadMedida'] }}</span>
+      </div>
+
+      <!-- Clave Unidad Venta -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Clave Unidad de Venta</label>
+        <input type="text" maxlength="18" class="form-control"
+               [class.is-invalid]="errores['claveUnidadVenta']"
+               [(ngModel)]="product.claveUnidadVenta"
+               name="claveUnidadVenta">
+        <span class="error-msg" *ngIf="errores['claveUnidadVenta']">{{ errores['claveUnidadVenta'] }}</span>
+      </div>
+
+      <!-- Clave Proveedor -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Clave Proveedor</label>
+        <input type="text" maxlength="18" class="form-control"
+               [class.is-invalid]="errores['claveProveedor']"
+               [(ngModel)]="product.claveProveedor"
+               name="claveProveedor">
+        <span class="error-msg" *ngIf="errores['claveProveedor']">{{ errores['claveProveedor'] }}</span>
+      </div>
+
+      <!-- Presentación -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Presentación</label>
+        <input type="text" maxlength="18" class="form-control"
+               [class.is-invalid]="errores['presentacion']"
+               [(ngModel)]="product.presentacion"
+               name="presentacion">
+        <span class="error-msg" *ngIf="errores['presentacion']">{{ errores['presentacion'] }}</span>
+      </div>
+
+      <!-- Imagen -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Imagen</label>
+        <input type="file" class="form-control"
+               [class.is-invalid]="errores['imagen']"
+               (change)="onFileSelected($event)">
+        <span class="error-msg" *ngIf="errores['imagen']">{{ errores['imagen'] }}</span>
+      </div>
+
+      <div *ngIf="product.imagenUrl" class="mb-3">
+        <img [src]="product.imagenUrl" width="120" class="rounded">
+      </div>
+
+      <!-- Botón -->
+      <button type="submit" class="btn btn-primary w-100">
+        {{ mode === 'create' ? 'Agregar' : 'Actualizar' }}
+      </button>
+
+    </form>
+  </div>
+</div>
+
+<div class="offcanvas-backdrop fade"
+     [class.show]="visible"
+     (click)="onClose()"
+     *ngIf="visible">
+</div>

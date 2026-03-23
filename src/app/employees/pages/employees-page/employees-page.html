@@ -1,0 +1,113 @@
+<header class="dashboard-header">
+  <h2 class="titulo-dashboard">Empleados</h2>
+  <div class="acciones-header">
+    <app-notifications-dropdown></app-notifications-dropdown>
+    <app-user-dropdown></app-user-dropdown>
+  </div>
+</header>
+
+<div class="container-fluid">
+  <app-employees-toolbar (search)="onSearch($event)" (add)="openAddForm()"></app-employees-toolbar>
+
+  <app-employees-table
+    [employees]="filteredEmployees"
+    (edit)="openEditForm($event)"
+    (delete)="deleteEmployee($event)"
+  >
+  </app-employees-table>
+</div>
+
+<app-employee-form
+  [employee]="selectedEmployee"
+  [mode]="formMode"
+  [visible]="showForm"
+  (save)="saveEmployee($event)"
+  (close)="closeForm()"
+>
+</app-employee-form>
+
+<!-- Modal confirmar eliminación -->
+<div
+  *ngIf="showDeleteModal"
+  class="modal d-block"
+  tabindex="-1"
+  style="background: rgba(0, 0, 0, 0.4)"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg" style="border-radius: 10px; overflow: hidden">
+      <div class="modal-header" style="border-bottom: 1px solid #e5e7eb; padding: 20px 24px">
+        <h5
+          style="
+            margin: 0;
+            font-size: var(--t-lg);
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            color: #111827;
+          "
+        >
+          Confirmar eliminación
+        </h5>
+      </div>
+
+      <div
+        class="modal-body"
+        style="
+          padding: 24px;
+          font-family: 'Poppins', sans-serif;
+          font-size: var(--t-base);
+          color: #374151;
+        "
+      >
+        ¿Estás seguro que deseas eliminar a
+        <strong>{{ employeeToDelete?.nombre }} {{ employeeToDelete?.apellido_paterno }}</strong
+        >?
+        <br />
+        <span style="font-size: 12px; color: #6b7280">Esta acción no se puede deshacer.</span>
+      </div>
+
+      <div
+        class="modal-footer"
+        style="
+          border-top: 1px solid #e5e7eb;
+          padding: 16px 24px;
+          display: flex;
+          justify-content: flex-end;
+          gap: 10px;
+        "
+      >
+        <button
+          (click)="cancelDelete()"
+          style="
+            background-color: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            color: #374151;
+            font-size: var(--t-sm);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 10px 20px;
+            cursor: pointer;
+          "
+        >
+          Cancelar
+        </button>
+        <button
+          (click)="confirmDelete()"
+          style="
+            background-color: #dc3545;
+            border: none;
+            color: #ffffff;
+            font-size: var(--t-sm);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 10px 20px;
+            cursor: pointer;
+          "
+        >
+          Eliminar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
